@@ -125,8 +125,29 @@
 <script src="js/main.js"></script>
 <script>
 if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Modo offline indisponível.', error));
+  const servicoOffline = navigator.serviceWorker;
+  let controlador = servicoOffline.controller;
+  servicoOffline.addEventListener('controllerchange', () => {
+    const anterior = controlador;
+    controlador = servicoOffline.controller;
+    if (anterior && controlador && anterior !== controlador) location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registro = await servicoOffline.register('./sw.js', {updateViaCache: 'none'});
+      const atualizar = () => registro.update().catch(erro => {
+        if (navigator.onLine) console.warn('A verificação de atualização falhou.', erro);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') atualizar();
+      });
+      window.addEventListener('online', atualizar);
+      await atualizar();
+    } catch (erro) {
+      console.warn('Modo offline indisponível.', erro);
+    }
   });
 }
 </script>

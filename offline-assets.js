@@ -1,4 +1,4 @@
-const VERSAO = '4c7aadad6c8f806e';
+const VERSAO = '445bc38c29d60e5d';
 const ARQUIVOS = [
   "assets/diario/capa.webp",
   "assets/diario/icone-180.png",

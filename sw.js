@@ -10,6 +10,7 @@ self.addEventListener('install', evento => {
   evento.waitUntil((async () => {
     const cache = await caches.open(nomeCache);
     await cache.addAll([...urls].map(url => new Request(url, {cache: 'reload'})));
+    await self.skipWaiting();
   })());
 });
 
@@ -30,6 +31,14 @@ self.addEventListener('fetch', evento => {
   if (!paginaInicial && !urls.has(url.href)) return;
   evento.respondWith((async () => {
     const cache = await caches.open(nomeCache);
-    return await cache.match(paginaInicial ? entrada : url.href) || fetch(pedido);
+    try {
+      const resposta = await fetch(pedido, {cache: 'no-cache'});
+      if (resposta.status < 500) return resposta;
+      return await cache.match(paginaInicial ? entrada : url.href) || resposta;
+    } catch (erro) {
+      const salvo = await cache.match(paginaInicial ? entrada : url.href);
+      if (salvo) return salvo;
+      throw erro;
+    }
   })());
 });
