@@ -1,4 +1,4 @@
-const VERSAO = '6455f28bda4fbe90';
+const VERSAO = '0689f831d6d83de0';
 const ARQUIVOS = [
   "assets/diario/capa.webp",
   "assets/diario/icone-180.png",
@@ -126,6 +126,15 @@ const ARQUIVOS = [
   "assets/marginalia/rabisco-tempo.png",
   "assets/marginalia/rabisco-voo-abelha.png",
   "assets/marginalia/semente-alada.webp",
+  "assets/marginalia/vestigio-barro-vermelho.webp",
+  "assets/marginalia/vestigio-capim-seco.webp",
+  "assets/marginalia/vestigio-cera-urucu.webp",
+  "assets/marginalia/vestigio-flor-cacto.webp",
+  "assets/marginalia/vestigio-folha-rendada.webp",
+  "assets/marginalia/vestigio-petalas-craibeira.webp",
+  "assets/marginalia/vestigio-raizes-secas.webp",
+  "assets/marginalia/vestigio-ramo-catingueira.webp",
+  "assets/marginalia/vestigio-vagem-angico.webp",
   "assets/texturas/couro.jpg",
   "assets/texturas/mesa.jpg",
   "assets/texturas/papel.jpg",

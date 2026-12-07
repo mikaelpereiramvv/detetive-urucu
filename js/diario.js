@@ -37,8 +37,27 @@ const Diario = (() => {
     'semente-alada': 'semente-alada.webp',
   };
   const deco = (nome, cls) => `<img class="deco ${cls}" src="assets/marginalia/${amostras[nome] || nome + '.png'}" alt="" aria-hidden="true" draggable="false">`;
-  // rabiscos nas páginas de diagnóstico que têm espaço livre embaixo
-  const DECO_DIAG = { caatinga: 'rabisco-pegadas', agua: 'rabisco-voo-abelha', cactario: 'rabisco-setas', palmatoria: 'rabisco-ramo', meliponario: 'rabisco-voo-abelha' };
+  const vestigiosEstacao = {
+    portico: ['vestigio-barro-vermelho', 'direita'],
+    caatinga: ['vestigio-ramo-catingueira', 'esquerda'],
+    agua: ['vestigio-petalas-craibeira', 'direita'],
+    viveiro: ['vestigio-vagem-angico', 'centro'],
+    cactario: ['vestigio-flor-cacto', 'direita'],
+    palmatoria: ['vestigio-folha-rendada', 'esquerda'],
+    meliponario: ['vestigio-cera-urucu', 'direita'],
+  };
+
+  const vestigiosEntrePistas = {
+    caatinga: ['herbario-aroeira', 'direita'],
+    agua: ['herbario-craibeira', 'esquerda'],
+    viveiro: ['herbario-iperoxo', 'direita'],
+    palmatoria: ['pena-barrada', 'centro'],
+    meliponario: ['herbario-angico', 'esquerda'],
+  };
+
+  const vestigio = (nome, lado) => `<div class="espaco-vestigio ${lado}" aria-hidden="true">
+    <img src="assets/marginalia/${nome}.webp" alt="" draggable="false">
+  </div>`;
 
   function polaroid(est, ei, p, rot, lado) {
     if (p.semFoto) {
@@ -213,16 +232,16 @@ const Diario = (() => {
   const pagLivre = (n) => `<div class="pagina livre">${deco('prensada-umbuzeiro', 'd-livre')}${deco('rabisco-setas', 'd-livre-r')}${folio(n)}</div>`;
 
   function pagGlossario(n) {
-    return `<div class="pagina guia"><header class="cab-est"><span class="num">Guia de campo da Caatinga</span><h2>Glossário do investigador</h2></header>
+    return `<div class="pagina guia com-vestigio"><div class="texto-vestigio"><header class="cab-est"><span class="num">Guia de campo da Caatinga</span><h2>Glossário do investigador</h2></header>
       <dl class="glossario">${GUIA_CAMPO.glossario.map(g => `<div class="verbete"><div class="g-esb">${Esbocos.svg(g.esboco)}</div>
-        <div><dt>${esc(g.termo)}</dt><dd>${esc(g.def)}</dd></div></div>`).join('')}</dl>${folio(n)}</div>`;
+        <div><dt>${esc(g.termo)}</dt><dd>${esc(g.def)}</dd></div></div>`).join('')}</dl></div>${vestigio('vestigio-raizes-secas', 'esquerda')}${folio(n)}</div>`;
   }
   function pagQuadro(n) {
-    return `<div class="pagina guia"><header class="cab-est"><span class="num">Guia de campo da Caatinga</span><h2>Quem faz o quê na rede da vida</h2></header>
+    return `<div class="pagina guia com-vestigio"><div class="texto-vestigio"><header class="cab-est"><span class="num">Guia de campo da Caatinga</span><h2>Quem faz o quê na rede da vida</h2></header>
       <table class="quadro"><thead><tr><th>Ser vivo</th><th>Papel</th><th>Como</th></tr></thead><tbody>
       ${GUIA_CAMPO.quadro.map(q => `<tr><td><b>${esc(q.ser)}</b><i>${esc(q.cient)}</i></td><td>${esc(q.papel)}</td><td>${esc(q.como)}</td></tr>`).join('')}
       </tbody></table>
-      <p class="guia-nota">Polinizadores levam pólen entre flores; dispersores espalham sementes; predadores e decompositores mantêm o equilíbrio. Tire um e a rede inteira sente.</p>${folio(n)}</div>`;
+      <p class="guia-nota">Polinizadores levam pólen entre flores; dispersores espalham sementes; predadores e decompositores mantêm o equilíbrio. Tire um e a rede inteira sente.</p></div>${vestigio('vestigio-capim-seco', 'direita')}${folio(n)}</div>`;
   }
 
   function contagemCategorias() {
@@ -263,8 +282,8 @@ const Diario = (() => {
         <div class="carimbo carimbo-concl"><span>Investigação</span><b>RESOLVIDA</b><small>${new Date().toLocaleDateString('pt-BR')}</small></div>${folio(n)}</div>`;
     }
     if (!prontas) {
-      return `<div class="pagina conclusao-pag"><header class="cab-est"><span class="num">Conclusão da investigação</span><h2>${esc(MISTERIO.titulo)}</h2></header>
-        <p class="instr-lac">Diagnostique todos os trechos antes de concluir. Faltam: ${EST().filter(e => !Estado.diagnosticado(e.id)).map(e => e.numero).join(', ')}.</p>${folio(n)}</div>`;
+      return `<div class="pagina conclusao-pag com-vestigio"><div class="texto-vestigio"><header class="cab-est"><span class="num">Conclusão da investigação</span><h2>${esc(MISTERIO.titulo)}</h2></header>
+        <p class="instr-lac">Diagnostique todos os trechos antes de concluir. Faltam: ${EST().filter(e => !Estado.diagnosticado(e.id)).map(e => e.numero).join(', ')}.</p></div>${vestigio('vestigio-barro-vermelho', 'esquerda')}${folio(n)}</div>`;
     }
     const opsPista = (i) => `<option value="">— escolha a pista —</option>` + EST().map(e => `<optgroup label="Estação ${e.numero}">${e.pistas.filter(p => Estado.achou(p.id)).map(p =>
       `<option value="${p.id}"${c.provas[i] === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</optgroup>`).join('');
@@ -342,7 +361,11 @@ const Diario = (() => {
       const sobra = (est.pistas.length - 1) % POR_PAGINA === 1;
       for (let i = 1; i < est.pistas.length; i += POR_PAGINA) {
         const ultima = i + POR_PAGINA >= est.pistas.length;
-        P.push(`<div class="pagina"><div class="cartoes">${est.pistas.slice(i, i + POR_PAGINA).map((p, n) => cartao(est, ei, p, i + n)).join('')}</div>${ultima && sobra ? observacoes(est) : ''}${folio(P.length)}</div>`);
+        const amostra = ultima && vestigiosEntrePistas[est.id];
+        P.push(`<div class="pagina${amostra ? ' com-vestigio' : ''}">
+          <div class="texto-vestigio"><div class="cartoes">${est.pistas.slice(i, i + POR_PAGINA).map((p, n) => cartao(est, ei, p, i + n)).join('')}</div>
+          ${ultima && sobra ? observacoes(est) : ''}</div>
+          ${amostra ? vestigio(...amostra) : ''}${folio(P.length)}</div>`);
       }
       // espécies sem foto: até 4 por página
       for (let i = 0; est.extras && i < est.extras.length; i += 4) {
@@ -354,7 +377,9 @@ const Diario = (() => {
             <div><button class="btn-avistado" data-x="${x.id}" aria-pressed="${Estado.avistou(x.id)}">${Estado.avistou(x.id) ? '✓ Avistado em campo' : 'Avistado em campo?'}</button><h3>${esc(x.nome)}</h3><p class="cient">${esc(x.cientifico)}</p><p class="nota">${esc(x.nota)}</p></div></article>`).join('')}${folio(P.length)}</div>`);
       }
       marcos['diag' + ei] = P.length;
-      P.push(`<div class="pagina pag-diag">${sobra && DECO_DIAG[est.id] ? deco(DECO_DIAG[est.id], 'd-diag') : ''}${sobra ? '' : observacoes(est)}${blocoDiagnostico(est)}${folio(P.length)}</div>`);
+      P.push(`<div class="pagina pag-diag com-vestigio">
+        <div class="texto-vestigio">${sobra ? '' : observacoes(est)}${blocoDiagnostico(est)}</div>
+        ${vestigio(...vestigiosEstacao[est.id])}${folio(P.length)}</div>`);
     });
     if (P.length % 2) P.push(pagLivre(P.length));
     marcos.guia = P.length;
