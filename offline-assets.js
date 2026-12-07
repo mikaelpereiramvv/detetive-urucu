@@ -1,4 +1,4 @@
-const VERSAO = '445bc38c29d60e5d';
+const VERSAO = '6455f28bda4fbe90';
 const ARQUIVOS = [
   "assets/diario/capa.webp",
   "assets/diario/icone-180.png",
@@ -99,12 +99,16 @@ const ARQUIVOS = [
   "assets/fotos/413-AUG_9319.jpg",
   "assets/logos/cea.png",
   "assets/logos/mvv.png",
+  "assets/marginalia/algodao-amassado.webp",
+  "assets/marginalia/barro-esfregado.webp",
   "assets/marginalia/dedadas.webp",
   "assets/marginalia/flor-ipe.webp",
+  "assets/marginalia/folha-quebradica.webp",
   "assets/marginalia/herbario-angico.webp",
   "assets/marginalia/herbario-aroeira.webp",
   "assets/marginalia/herbario-craibeira.webp",
   "assets/marginalia/herbario-iperoxo.webp",
+  "assets/marginalia/ipe-amassado.webp",
   "assets/marginalia/mancha-cafe.png",
   "assets/marginalia/mancha-terra.png",
   "assets/marginalia/pena-barrada.webp",
@@ -121,6 +125,7 @@ const ARQUIVOS = [
   "assets/marginalia/rabisco-setas.png",
   "assets/marginalia/rabisco-tempo.png",
   "assets/marginalia/rabisco-voo-abelha.png",
+  "assets/marginalia/semente-alada.webp",
   "assets/texturas/couro.jpg",
   "assets/texturas/mesa.jpg",
   "assets/texturas/papel.jpg",

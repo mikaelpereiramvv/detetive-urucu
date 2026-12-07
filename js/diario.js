@@ -29,9 +29,14 @@ const Diario = (() => {
   const legendaFoto = (est, p) => p.semFoto ? 'só no desenho' : 'Estação ' + est.numero;
   const folio = (n) => `<span class="folio">${n}</span>`;
   /* marginália do Seu Mikael: folhas prensadas e manchas coladas no papel */
-  const amostras = { "prensada-ipe-roxo": "flor-ipe.webp", "prensada-pena": "pena-barrada.webp" };
+  const amostras = {
+    'ipe-amassado': 'ipe-amassado.webp',
+    'algodao-amassado': 'algodao-amassado.webp',
+    'folha-quebradica': 'folha-quebradica.webp',
+    'barro-esfregado': 'barro-esfregado.webp',
+    'semente-alada': 'semente-alada.webp',
+  };
   const deco = (nome, cls) => `<img class="deco ${cls}" src="assets/marginalia/${amostras[nome] || nome + '.png'}" alt="" aria-hidden="true" draggable="false">`;
-  const DECO_EXTRAS = { palmatoria: 'prensada-pena', agua: 'prensada-craibeira', viveiro: 'prensada-angico', cactario: 'prensada-juazeiro', meliponario: 'prensada-catingueira' };
   // rabiscos nas páginas de diagnóstico que têm espaço livre embaixo
   const DECO_DIAG = { caatinga: 'rabisco-pegadas', agua: 'rabisco-voo-abelha', cactario: 'rabisco-setas', palmatoria: 'rabisco-ramo', meliponario: 'rabisco-voo-abelha' };
 
@@ -162,7 +167,7 @@ const Diario = (() => {
       <p class="sub-mapa">Bioma Caatinga · esboço a partir da vista aérea</p>${mapaTrilha()}
       <ol class="leg-mapa">${EST().map((e, i) => `<li><button class="ir-estacao" data-ir="${i}">${esc(e.nome)}</button></li>`).join('')}</ol></div>`;
 
-  const pagRosto = () => `<div class="pagina rosto">${deco('mancha-cafe', 'd-cafe')}
+  const pagRosto = () => `<div class="pagina rosto">${deco('mancha-cafe', 'd-cafe')}${deco('barro-esfregado', 'd-barro-esfregado')}
       <p class="pre">Diário de Campo</p><h1>${esc(TRILHA_CONFIG.titulo)}</h1>
       <p class="loc">${esc(TRILHA_CONFIG.local)}</p>
       <div class="linha-nome"><span>Pertence a:</span><span class="nome" id="nomeDetetive" contenteditable="true" spellcheck="false" data-ph="escreva seu nome">${esc(Estado.nome)}</span></div>
@@ -174,12 +179,12 @@ const Diario = (() => {
       <div class="inst"><span>Realização</span>
         <img src="assets/logos/cea.png" alt="CEA — Centro de Educação Ambiental"><img src="assets/logos/mvv.png" alt="Mineração Vale Verde"></div>${folio(1)}</div>`;
 
-  const pagEpigrafe = () => `<div class="pagina epigrafe">${deco('rabisco-ramo', 'd-ramo')}
+  const pagEpigrafe = () => `<div class="pagina epigrafe">${deco('folha-quebradica', 'd-folha-quebradica')}${deco('ipe-amassado', 'd-ipe-amassado')}
       <blockquote><p>“E o sertão é um paraíso...”</p>
       <footer>Euclides da Cunha, <cite>Os Sertões</cite> (1902)</footer></blockquote>
       <p class="epi-nota">Escrito diante da caatinga reverdecida depois da chuva. Quem a vê na seca, cinzenta e sem folhas, dificilmente acredita. Este diário existe para provar que ele tinha razão.</p></div>`;
 
-  const pagCarta = (n) => `<div class="pagina carta-pag">${deco('prensada-ipe-roxo', 'd-carta')}<div class="envelope">
+  const pagCarta = (n) => `<div class="pagina carta-pag">${deco('semente-alada', 'd-semente-alada')}<div class="envelope">
       <p class="pre">Carta encontrada dentro do diário</p><h2>${esc(MISTERIO.titulo)}</h2>
       ${MISTERIO.carta.map(l => `<p class="l">${esc(l)}</p>`).join('')}
       <p class="ass">${esc(MISTERIO.assinatura)}</p></div>
@@ -300,7 +305,7 @@ const Diario = (() => {
       ${folio(n)}</div>`;
   }
 
-  const pagNotas = (n) => `<div class="pagina notas">${deco('mancha-terra', 'd-terra')}<h3>Anotações de campo</h3>
+  const pagNotas = (n) => `<div class="pagina notas">${deco('mancha-terra', 'd-terra')}${deco('algodao-amassado', 'd-algodao-amassado')}<h3>Anotações de campo</h3>
       <div class="pautas" id="notasCampo" contenteditable="true" spellcheck="false" aria-label="Anotações de campo" data-ph="Escreva aqui o que você observou…">${esc(Estado.notas)}</div>
       <div class="refs"><h4>Referências da placa</h4>
       <p>Lei nº 12.651/2012 — Código Florestal · Lei nº 9.605/1998 — Lei de Crimes Ambientais</p>
@@ -341,11 +346,10 @@ const Diario = (() => {
       }
       // espécies sem foto: até 4 por página
       for (let i = 0; est.extras && i < est.extras.length; i += 4) {
-        const resto = est.extras.length - i, dk = resto <= 3 && DECO_EXTRAS[est.id];
         const croqui = est.id === 'meliponario' && i === 0 ? deco('rabisco-croqui-caixas', 'd-croqui') : '';
-        P.push(`<div class="pagina extras">${dk ? deco(dk, 'd-extras') : ''}${croqui}<h4 class="extras-tit">Também vistos por aqui${i ? ' (continuação)' : ''}</h4>
+        P.push(`<div class="pagina extras">${croqui}<h4 class="extras-tit">Também vistos por aqui${i ? ' (continuação)' : ''}</h4>
           ${i ? '' : '<p class="extras-sub">Anotações do Seu Mikael: “Por aqui eu costumava ver estes também. Não consegui fotografá-los, então ficaram só no desenho. Fique de olhos abertos.”</p>'}
-          ${est.extras.slice(i, i + 4).map(x => `<article class="extra${Estado.avistou(x.id) ? ' visto' : ''}"><div class="esboco">${['iperoxo', 'craibeira', 'aroeira', 'angico'].includes(x.id) ? `<img class="flor-herbario" src="assets/marginalia/herbario-${x.id}.webp" alt="Amostra ilustrada de ${esc(x.nome)}">` : Esbocos.svg(x.esboco)}
+          ${est.extras.slice(i, i + 4).map(x => `<article class="extra${Estado.avistou(x.id) ? ' visto' : ''}"><div class="esboco">${Esbocos.svg(x.esboco)}
             ${Estado.avistou(x.id) ? '<span class="carimbo-visto">✓ avistado</span>' : ''}</div>
             <div><button class="btn-avistado" data-x="${x.id}" aria-pressed="${Estado.avistou(x.id)}">${Estado.avistou(x.id) ? '✓ Avistado em campo' : 'Avistado em campo?'}</button><h3>${esc(x.nome)}</h3><p class="cient">${esc(x.cientifico)}</p><p class="nota">${esc(x.nota)}</p></div></article>`).join('')}${folio(P.length)}</div>`);
       }

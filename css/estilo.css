@@ -920,8 +920,6 @@ body.carta-aberta .topo, body.carta-aberta .legenda, body.carta-aberta .minimapa
 .pagina { isolation: isolate; }
 .deco { position: absolute; z-index: -1; pointer-events: none; user-select: none; mix-blend-mode: multiply; }
 .deco.d-cafe { width: 250px; top: -70px; right: -80px; opacity: .55; transform: rotate(18deg); }
-.deco.d-carta { width: 190px; left: 34px; bottom: 34px; opacity: .92; transform: rotate(-14deg); }
-.deco.d-extras { width: 190px; right: 26px; bottom: 30px; opacity: .9; transform: rotate(9deg); }
 .deco.d-livre { width: 260px; left: 50%; top: 50%; margin: -130px 0 0 -130px; opacity: .9; transform: rotate(-8deg); }
 .deco.d-terra { width: 170px; left: -30px; bottom: 60px; opacity: .45; transform: rotate(-24deg); }
 .deco.d-terra { opacity: .62; }
@@ -930,7 +928,6 @@ body.carta-aberta .topo, body.carta-aberta .legenda, body.carta-aberta .minimapa
 .deco.d-tempo { width: 74px; top: -6px; right: 6px; opacity: .75; transform: rotate(6deg); }
 .deco.d-ramo { width: 230px; right: 40px; bottom: 40px; opacity: .55; transform: rotate(-10deg); }
 .deco.d-croqui { width: 280px; left: 40px; bottom: 44px; opacity: .8; transform: rotate(-3deg); }
-.pagina.extras .deco.d-extras ~ .deco.d-croqui { left: 30px; }
 .deco.d-diag { width: 170px; right: 40px; bottom: 44px; opacity: .55; transform: rotate(-6deg); }
 .pag-diag .deco.d-diag[src*="pegadas"] { width: 210px; opacity: .6; transform: rotate(4deg); }
 /* auditoria: brancos da marginália somem por completo */
@@ -1001,12 +998,23 @@ body.carta-aberta .topo, body.carta-aberta .legenda, body.carta-aberta .minimapa
 .contracapa .bolso { outline: 1px dashed #987449; outline-offset: -7px; }
 
 /* Vestígios nas margens do caderno de campo. */
-.pagina.carta-pag .d-carta,
-.pagina.extras .d-extras[src*="pena-barrada"] {
+.deco.d-ipe-amassado {
+  width: 126px;
+  left: 38px;
+  top: 43px;
+  opacity: .88;
+  transform: rotate(-19deg);
   mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 1px #59332138);
 }
-.pagina.carta-pag .d-carta { width: 142px; }
-.pagina.extras .d-extras[src*="pena-barrada"] { width: 72px; }
+.deco.d-algodao-amassado {
+  width: 67px;
+  right: 38px;
+  top: 11px;
+  opacity: .86;
+  transform: rotate(22deg);
+  filter: drop-shadow(1px 1px 1px #59332155);
+}
 .pagina.abertura::after, .pagina.notas::after {
   content: "";
   position: absolute;
@@ -1022,4 +1030,26 @@ body.carta-aberta .topo, body.carta-aberta .legenda, body.carta-aberta .minimapa
 }
 .pagina.notas::after { bottom: 7%; transform: rotate(24deg); }
 
-.flor-herbario { width: 94%; height: 94%; object-fit: contain; mix-blend-mode: multiply; transform: rotate(-11deg); }
+.deco.d-folha-quebradica {
+  width: 93px;
+  right: 49px;
+  bottom: 54px;
+  opacity: .83;
+  transform: rotate(28deg);
+  mix-blend-mode: multiply;
+}
+.deco.d-semente-alada {
+  width: 96px;
+  left: 34px;
+  bottom: 42px;
+  transform: rotate(-38deg);
+  mix-blend-mode: multiply;
+}
+.deco.d-barro-esfregado {
+  width: 120px;
+  left: -20px;
+  bottom: 36px;
+  opacity: .42;
+  transform: rotate(-22deg);
+  mix-blend-mode: multiply;
+}
