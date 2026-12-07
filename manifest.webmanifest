@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Detetive da Biodiversidade — Fazenda Uruçu",
+  "short_name": "Detetive Uruçu",
+  "description": "Explore a Caatinga e investigue a Fazenda Uruçu com seu diário de campo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140e08",
+  "theme_color": "#432619",
+  "icons": [
+    {"src": "assets/diario/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/diario/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

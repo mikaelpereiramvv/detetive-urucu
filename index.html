@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detetive da Biodiversidade</title>
+<meta name="theme-color" content="#432619">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/diario/icone-180.png">
+<link rel="icon" type="image/png" href="assets/diario/icone-192.png">
+<link rel="stylesheet" href="css/fontes.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- filtros SVG compartilhados: traço de lápis trêmulo e tinta de carimbo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="lapis" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="1.8"/>
+    </filter>
+    <filter id="tinta" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="9" result="r"/>
+      <feColorMatrix in="r" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.45" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="marca"><b>Detetive da Biodiversidade</b><span>Fazenda Uruçu · Trilha Ecológica Bioma Caatinga</span></div>
+  <div class="estacao-atual" id="estacaoAtual"></div>
+  <div class="acoes">
+    <span class="contador" id="contador"></span>
+    <button class="ico" id="btnSom" aria-label="Ligar ou desligar som" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg>
+    </button>
+    <button class="ico" id="btnAjustes" aria-label="Ajustes">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    </button>
+    <button class="btn-diario" id="btnDiario"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M5 17a2 2 0 0 1 2-2h12M9 7h6"/></svg>
+      Diário <span class="badge" id="badge" hidden></span></button>
+  </div>
+</header>
+
+<main class="palco" id="palco">
+  <div class="foto-caixa" id="fotoCaixa">
+    <img id="fotoImg" alt="" draggable="false">
+    <div class="hotspots" id="hotspots"></div>
+  </div>
+  <div class="raios" id="raios"></div>
+  <canvas class="poeira" id="poeira"></canvas>
+  <div class="grao"></div>
+  <div class="vinheta"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="lupa" id="lupa" hidden role="dialog" aria-label="Lupa de inspeção: identifique a evidência">
+    <div class="lupa-lente"></div>
+    <div class="lupa-info"><small></small>
+      <div class="lupa-opcoes"></div>
+      <p class="lupa-dica" aria-live="polite"></p>
+      <button class="btn-voltar">Voltar</button></div>
+  </div>
+  <p class="angulo-aviso" id="anguloAviso" hidden></p>
+
+  <aside class="legenda" id="legenda"></aside>
+  <figure class="minimapa" id="minimapa"></figure>
+
+  <nav class="navegacao" aria-label="Trechos da trilha">
+    <button id="btnAnt"><span aria-hidden="true">‹</span> <em>Trecho anterior</em></button>
+    <div class="pontos" id="pontos"></div>
+    <button id="btnProx"><em>Próximo trecho</em> <span aria-hidden="true">›</span></button>
+  </nav>
+
+  <p class="aviso-ph" id="avisoPh" hidden>Cena provisória · troque pela foto real em <code>TRILHA_CONFIG</code></p>
+  <div class="coords" id="coords" hidden></div>
+  <div class="carregando" id="carregando"><span>Preparando a trilha…</span></div>
+</main>
+
+<div class="certificado" id="certificado" hidden role="dialog" aria-modal="true" aria-label="Certificado do Detetive da Biodiversidade"></div>
+
+<div class="carta" id="carta" hidden role="dialog" aria-modal="true" aria-labelledby="cartaTit"></div>
+
+<div class="mapa-grande" id="mapaGrande" hidden role="dialog" aria-modal="true" aria-label="Vista aérea da trilha"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="painel-ajustes" id="painelAjustes" hidden>
+  <button id="optApresentacao">Modo apresentação · preencher pistas</button>
+  <button id="optCalibrar">Calibrar coordenadas</button>
+  <button id="optReiniciar">Reiniciar diário</button>
+  <p>Atalhos: <kbd>J</kbd> diário · <kbd>←</kbd> <kbd>→</kbd> trechos ou páginas · <kbd>Esc</kbd> fecha</p>
+</div>
+
+<!-- Diário sobre a mesa de campo -->
+<section class="mesa" id="mesa" hidden aria-label="Diário de campo">
+  <button class="fechar-diario" id="fecharDiario">Voltar à trilha ✕</button>
+  <div class="livro-area" id="livroArea">
+    <div class="livro-escala" id="livroEscala">
+      <div class="abas" id="abas"></div>
+      <div class="livro" id="livro">
+        <div class="base-dir" id="baseDir"></div>
+        <div class="sombra-proj dir" id="sombraDir"></div>
+        <div class="sombra-proj esq" id="sombraEsq"></div>
+        <div class="fita-marcador" aria-hidden="true"></div>
+        <div class="orelha orelha-dir" id="orelhaDir" title="Arraste para virar"></div>
+        <div class="orelha orelha-esq" id="orelhaEsq" title="Arraste para voltar"></div>
+      </div>
+    </div>
+  </div>
+  <button class="seta seta-esq" id="setaEsq" aria-label="Página anterior">‹</button>
+  <button class="seta seta-dir" id="setaDir" aria-label="Próxima página">›</button>
+  <p class="dica-teclas">Clique na capa para abrir · arraste os cantos dobrados · <kbd>←</kbd> <kbd>→</kbd> viram a página</p>
+  <div class="detalhe" id="detalhe" hidden></div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/som.js"></script>
+<script src="js/esbocos.js"></script>
+<script src="js/pintor.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/diario.js"></script>
+<script src="js/main.js"></script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Modo offline indisponível.', error));
+  });
+}
+</script>
+</body>
+</html>
