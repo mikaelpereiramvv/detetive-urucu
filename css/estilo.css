@@ -999,3 +999,27 @@ body.carta-aberta .topo, body.carta-aberta .legenda, body.carta-aberta .minimapa
 .aba.aba-nav { background: linear-gradient(#476052, #293c32); color: #fff3d7; }
 .aba.ativa { border-top: 3px solid #a97730; }
 .contracapa .bolso { outline: 1px dashed #987449; outline-offset: -7px; }
+
+/* Vestígios nas margens do caderno de campo. */
+.pagina.carta-pag .d-carta,
+.pagina.extras .d-extras[src*="pena-barrada"] {
+  mix-blend-mode: multiply;
+}
+.pagina.carta-pag .d-carta { width: 142px; }
+.pagina.extras .d-extras[src*="pena-barrada"] { width: 72px; }
+.pagina.abertura::after, .pagina.notas::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  bottom: 12%;
+  width: 59px;
+  height: 68px;
+  background: url("../assets/marginalia/dedadas.webp") center / contain no-repeat;
+  opacity: .28;
+  mix-blend-mode: multiply;
+  transform: rotate(-19deg);
+  pointer-events: none;
+}
+.pagina.notas::after { bottom: 7%; transform: rotate(24deg); }
+
+.flor-herbario { width: 94%; height: 94%; object-fit: contain; mix-blend-mode: multiply; transform: rotate(-11deg); }

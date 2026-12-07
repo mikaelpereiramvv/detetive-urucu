@@ -29,7 +29,8 @@ const Diario = (() => {
   const legendaFoto = (est, p) => p.semFoto ? 'só no desenho' : 'Estação ' + est.numero;
   const folio = (n) => `<span class="folio">${n}</span>`;
   /* marginália do Seu Mikael: folhas prensadas e manchas coladas no papel */
-  const deco = (nome, cls) => `<img class="deco ${cls}" src="assets/marginalia/${nome}.png" alt="" aria-hidden="true" draggable="false">`;
+  const amostras = { "prensada-ipe-roxo": "flor-ipe.webp", "prensada-pena": "pena-barrada.webp" };
+  const deco = (nome, cls) => `<img class="deco ${cls}" src="assets/marginalia/${amostras[nome] || nome + '.png'}" alt="" aria-hidden="true" draggable="false">`;
   const DECO_EXTRAS = { palmatoria: 'prensada-pena', agua: 'prensada-craibeira', viveiro: 'prensada-angico', cactario: 'prensada-juazeiro', meliponario: 'prensada-catingueira' };
   // rabiscos nas páginas de diagnóstico que têm espaço livre embaixo
   const DECO_DIAG = { caatinga: 'rabisco-pegadas', agua: 'rabisco-voo-abelha', cactario: 'rabisco-setas', palmatoria: 'rabisco-ramo', meliponario: 'rabisco-voo-abelha' };
@@ -344,7 +345,7 @@ const Diario = (() => {
         const croqui = est.id === 'meliponario' && i === 0 ? deco('rabisco-croqui-caixas', 'd-croqui') : '';
         P.push(`<div class="pagina extras">${dk ? deco(dk, 'd-extras') : ''}${croqui}<h4 class="extras-tit">Também vistos por aqui${i ? ' (continuação)' : ''}</h4>
           ${i ? '' : '<p class="extras-sub">Anotações do Seu Mikael: “Por aqui eu costumava ver estes também. Não consegui fotografá-los, então ficaram só no desenho. Fique de olhos abertos.”</p>'}
-          ${est.extras.slice(i, i + 4).map(x => `<article class="extra${Estado.avistou(x.id) ? ' visto' : ''}"><div class="esboco">${Esbocos.svg(x.esboco)}
+          ${est.extras.slice(i, i + 4).map(x => `<article class="extra${Estado.avistou(x.id) ? ' visto' : ''}"><div class="esboco">${x.id === 'iperoxo' ? '<img class="flor-herbario" src="assets/marginalia/flor-ipe.webp" alt="Flor de ipê-roxo prensada">' : Esbocos.svg(x.esboco)}
             ${Estado.avistou(x.id) ? '<span class="carimbo-visto">✓ avistado</span>' : ''}</div>
             <div><button class="btn-avistado" data-x="${x.id}" aria-pressed="${Estado.avistou(x.id)}">${Estado.avistou(x.id) ? '✓ Avistado em campo' : 'Avistado em campo?'}</button><h3>${esc(x.nome)}</h3><p class="cient">${esc(x.cientifico)}</p><p class="nota">${esc(x.nota)}</p></div></article>`).join('')}${folio(P.length)}</div>`);
       }
